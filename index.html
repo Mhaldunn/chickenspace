@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Chicken: Gagazor — Kümesin Efendisi uzayda!</title>
+  <meta name="description" content="Space Chicken: Gagazor — tarayıcıda ücretsiz oynanan 3B uzay tavuğu atış oyunu. Kümesin Efendisi olarak kırmızı tavuklara, uzay kargalarına ve Gagazor'a karşı hayatta kal!">
+  <meta property="og:title" content="Space Chicken: Gagazor">
+  <meta property="og:description" content="Kümesin Efendisi olarak kırmızı tavuklara karşı uzayda hayatta kal! Tarayıcıda ücretsiz oyna.">
+  <meta property="og:image" content="https://chickenspace.com.tr/img/gagazor_civcivler.png">
+  <link rel="icon" href="favicon.png">
+  <style>
+    :root { --bg: #04060f; --panel: #0e1530; --gold: #ffc93a; --red: #ff4a3d; --blue: #9fc4ff; --text: #e8eeff; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: radial-gradient(ellipse at top, #121a44 0%, var(--bg) 60%) fixed; }
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 70% 20%, #fff6, transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, #fff7, transparent), radial-gradient(1px 1px at 85% 65%, #fff5, transparent),
+        radial-gradient(1px 1px at 10% 70%, #fff6, transparent), radial-gradient(1.5px 1.5px at 55% 50%, #fff4, transparent);
+      background-size: 400px 400px; }
+    main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; }
+    header { text-align: center; padding: 56px 0 24px; }
+    .eggs span { width: 30px; height: 40px; display: inline-block; margin: 0 10px; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+      background: radial-gradient(circle at 35% 30%, #fff6c9 0%, #ffcc33 35%, #c98a00 100%); animation: bob 1.4s ease-in-out infinite; }
+    .eggs span:nth-child(2) { animation-delay: .2s } .eggs span:nth-child(3) { animation-delay: .4s }
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+    h1 { margin: 16px 0 0; font-size: clamp(40px, 9vw, 96px); color: var(--gold); letter-spacing: 2px; line-height: 1; }
+    .sub { margin: 8px 0 0; font-size: clamp(20px, 4vw, 40px); color: var(--red); letter-spacing: 12px; font-weight: 700; }
+    .tag { margin: 18px auto 0; max-width: 640px; color: var(--blue); font-size: clamp(16px, 2.2vw, 20px); }
+    .buttons { margin: 30px 0 10px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 16px 34px; border-radius: 12px; font-size: 22px; font-weight: 700; text-decoration: none; transition: transform .1s, box-shadow .1s; }
+    .btn:hover { transform: translateY(-2px); }
+    .play { background: linear-gradient(180deg, #ffd85a, #f0a800); color: #2a1a00; box-shadow: 0 6px 24px #ffb30055; }
+    .dl { background: var(--panel); color: var(--text); border: 2px solid #2a3a7a; }
+    .note { color: #8a97c0; font-size: 14px; }
+    section { margin-top: 48px; }
+    h2 { color: var(--gold); font-size: 28px; margin: 0 0 16px; }
+    .card { background: #0e1530cc; border: 1px solid #22305f; border-radius: 14px; padding: 20px 24px; }
+    table { border-collapse: collapse; width: 100%; font-size: 17px; }
+    td { padding: 8px 6px; border-bottom: 1px solid #1d2850; }
+    td:first-child { color: var(--gold); font-weight: 700; white-space: nowrap; width: 1%; padding-right: 20px; }
+    ul { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 17px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid img { width: 100%; border-radius: 10px; border: 1px solid #22305f; display: block; }
+    footer { text-align: center; color: #6c78a3; font-size: 14px; margin-top: 56px; }
+    @media (max-width: 600px) { .btn { width: 100%; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main>
+    <header>
+      <div class="eggs"><span></span><span></span><span></span></div>
+      <h1>SPACE CHICKEN</h1>
+      <div class="sub">GAGAZOR</div>
+      <p class="tag">Sen <b>Kümesin Efendisi</b>'sin! Beyaz-mavi zırhlı uzay tavuğunla kırmızı tavuklara, uzay kargalarına ve dev boss <b>Gagazor</b>'a karşı kümesi koru.</p>
+      <div class="buttons">
+        <a class="btn play" href="oyna/">▶ ŞİMDİ OYNA</a>
+        <a class="btn dl" href="https://github.com/Mhaldunn/chickenspace/releases/latest">⬇ Windows için indir</a>
+      </div>
+      <p class="note">Tarayıcıda ücretsiz · klavye ve fare ile oynanır (bilgisayar önerilir) · ilk açılış birkaç saniye sürebilir</p>
+    </header>
+
+    <section>
+      <h2>Nasıl oynanır?</h2>
+      <div class="card">
+        <table>
+          <tr><td>WASD / Ok tuşları</td><td>Hareket</td></tr>
+          <tr><td>Sol tık / Boşluk</td><td>Ateş (basılı tut)</td></tr>
+          <tr><td>Q</td><td>Kalkan — 5 saniye koruma (ödül olarak toplanır)</td></tr>
+          <tr><td>B</td><td>Bomba — ekrandaki düşman mermilerini siler (ödül olarak toplanır)</td></tr>
+          <tr><td>Esc</td><td>Duraklat</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Kurallar</h2>
+      <div class="card">
+        <ul>
+          <li>3 kalbin var; her kalp 2 vuruşta gider. Dev kırmızı tavuğun iri yumurtası bir kalbi tek seferde götürür!</li>
+          <li>Ölen tavuklar <b style="color:var(--gold)">altın yumurta</b> bırakır — üstünden geçerek yakala.</li>
+          <li>Yukarıdan kayan ödül baloncukları: atış gücü (tekliden dörtlüye), kalkan, bomba, kalp ve altınları çeken <b>mıknatıs</b>.</li>
+          <li>Her seviyenin sonunda dev kırmızı tavuk gelir; ardından altın yumurtalarınla <b>dükkândan</b> güçlen.</li>
+          <li>Hızla dalış yapan <b>uzay kargalarına</b> dikkat!</li>
+          <li>Her 5. seviyede <b style="color:var(--red)">GAGAZOR</b> gelir — canı azaldıkça öfkelenir.</li>
+          <li>5 dakika hayatta kalırsan yardımcı <b>civcivler</b> yanına gelir.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ekran görüntüleri</h2>
+      <div class="grid">
+        <img src="img/ana_menu.png" alt="Ana menü" loading="lazy">
+        <img src="img/buyuk_kirmizi_tavuk.png" alt="Dev kırmızı tavuk" loading="lazy">
+        <img src="img/uzay_kargalari.png" alt="Uzay kargaları" loading="lazy">
+        <img src="img/gagazor_civcivler.png" alt="Gagazor ve civcivler" loading="lazy">
+        <img src="img/gagazor_ofke.png" alt="Gagazor öfkelendi" loading="lazy">
+        <img src="img/dukkan.png" alt="Altın yumurta dükkânı" loading="lazy">
+      </div>
+    </section>
+
+    <footer>© 2026 Haldun · Space Chicken: Gagazor · chickenspace.com.tr</footer>
+  </main>
+</body>
+</html>
