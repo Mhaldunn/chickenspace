@@ -43,6 +43,18 @@
     ul { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 17px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .grid img { width: 100%; border-radius: 10px; border: 1px solid #22305f; display: block; }
+    .hero { display:grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: center; padding: 48px 0 16px; }
+    .hero header { text-align:left; padding:0; } .hero .buttons { justify-content:flex-start; } .hero .tag { margin-left:0; }
+    .shot { display:block; border-radius:16px; overflow:hidden; border:2px solid #2a3a7a; box-shadow:0 10px 40px #0008; position:relative; }
+    .shot video { width:100%; display:block; } .shot span { position:absolute; left:12px; bottom:12px; background:#000b; padding:8px 14px; border-radius:8px; font-weight:700; color:var(--gold); }
+    .chars { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:14px; }
+    .char { background:#0e1530cc; border:1px solid #22305f; border-radius:14px; padding:14px; text-align:center; }
+    .char .pic { width:130px; height:130px; margin:0 auto 10px; border-radius:50%; overflow:hidden; background:#000; border:3px solid #2a3a7a; }
+    .char .pic img { width:100%; height:100%; object-fit:cover; }
+    .char .pic img[src*="_render"] { transform: scale(1.7) translateY(4%); }
+    .char.good .pic { border-color:#5aa0ff; } .char.bad .pic { border-color:var(--red); }
+    .char b { display:block; color:var(--gold); font-size:18px; } .char p { margin:6px 0 0; font-size:14px; color:#c3cdf0; line-height:1.45; }
+    @media (max-width: 800px) { .hero { grid-template-columns:1fr; } .hero header { text-align:center; } .hero .buttons { justify-content:center; } }
     footer { text-align: center; color: #6c78a3; font-size: 14px; margin-top: 56px; }
     @media (max-width: 600px) { .btn { width: 100%; text-align: center; } }
   </style>
@@ -50,6 +62,7 @@
 <body>
   <div class="stars"></div>
   <main>
+    <div class="hero">
     <header>
       <div class="eggs"><span></span><span></span><span></span></div>
       <h1>SPACE CHICKEN</h1>
@@ -60,10 +73,19 @@
       </div>
       <p class="note">Bilgisayarda ve telefonda tarayıcıdan ücretsiz oynanır · telefonda yatay tut · ilk açılış birkaç saniye sürebilir</p>
     </header>
+    <a class="shot" href="oyna/"><video src="video/fragman.mp4" poster="img/fragman_kapak.png" autoplay muted loop playsinline></video><span>▶ Tıkla, hemen oyna</span></a>
+    </div>
 
     <section>
-      <h2>Fragman</h2>
-      <video src="video/fragman.mp4" poster="img/fragman_kapak.png" controls playsinline preload="none" style="width:100%;border-radius:14px;display:block;background:#000"></video>
+      <h2>Karakterler</h2>
+      <div class="chars">
+        <div class="char good"><div class="pic"><img src="img/karakter/hero_render.png" alt="Kümesin Efendisi"></div><b>Kümesin Efendisi</b><p>Beyaz-mavi zırhlı kahramanımız. Enerji yumurtası atar, kalkan ve bomba kullanır.</p></div>
+        <div class="char bad"><div class="pic"><img src="img/karakter/small_render.png" alt="Küçük kırmızı tavuk"></div><b>Küçük Kırmızı Tavuk</b><p>Dalgalar hâlinde gelir, nişan alıp yumurta atar. Ölünce altın yumurta bırakır.</p></div>
+        <div class="char bad"><div class="pic"><img src="img/karakter/red_render.png" alt="Büyük kırmızı tavuk"></div><b>Büyük Kırmızı Tavuk</b><p>Her seviyenin sonunda gelir. İri yumurtası 1 tam kalp götürür.</p></div>
+        <div class="char bad"><div class="pic"><img src="img/karakter/karga.png" alt="Uzay kargası"></div><b>Uzay Kargası</b><p>Hızlı girer, ateş eder ve kahramana dalış yapar. 2 vuruşta düşer.</p></div>
+        <div class="char good"><div class="pic"><img src="img/karakter/civciv.png" alt="Civciv yardımcı"></div><b>Civciv Yardımcı</b><p>5 dakika hayatta kalınca gelir, yanında uçup düşmanlara ateş eder.</p></div>
+        <div class="char bad"><div class="pic"><img src="img/karakter/gagazor_render.png" alt="Gagazor"></div><b>Gagazor</b><p>Her 5. seviyedeki dev boss. Canı azaldıkça öfkelenir, saldırısı değişir.</p></div>
+      </div>
     </section>
 
     <section>
